@@ -1,9 +1,8 @@
 import { Heading, Reveal } from "./ui";
 
-// Scholars we have built for. Haga Elimam is real; the other three are placeholders to replace.
+// Scholars we have built for. All placeholders for now; replace with the real portfolio.
 type Scholar = { name: string; title: string; built: string; img: string; site: string; url?: string };
 const SCHOLARS: Scholar[] = [
-  { name: "Prof. Dr. Haga Elimam", title: "Professor of Environmental Economics", built: "Website, publications pages, ORCID and ResearchGate linked", img: "img/haga.webp", site: "hagaelimam.com", url: "https://hagaelimam.com" },
   { name: "Dr. Sarah Collins", title: "Associate Professor of Public Health", built: "Website, Scholar and ORCID clean up, monthly posts", img: "img/sarah.webp", site: "sarahcollins.com" },
   { name: "Dr. James Whitaker", title: "Professor of Physics", built: "Website, merged Scopus IDs, Google ranking", img: "img/james.webp", site: "jameswhitaker.com" },
   { name: "Dr. Omar Al Hashimi", title: "Assistant Professor of Finance", built: "Website, LinkedIn and ResearchGate set up", img: "img/omar.webp", site: "omaralhashimi.com" },
@@ -27,7 +26,7 @@ export function OurScholars() {
       </div>
 
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid gap-6 md:grid-cols-3">
         {SCHOLARS.map((s, i) => (
           <Reveal key={s.name} delay={i * 0.08}>
             <div className="group">

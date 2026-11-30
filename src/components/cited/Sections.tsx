@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Dot, Heading, Panel, Pill, Reveal, Wordmark, scrollToId } from "./ui";
 import { PlatformIcon } from "./PlatformIcon";
 
@@ -383,6 +383,56 @@ export const PLANS = [
   { name: "Growth", desc: "Stay visible every month.", items: ["Everything in Presence", "Monthly blog", "LinkedIn posting", "SEO and profile maintenance"], featured: true },
   { name: "Authority", desc: "Become the name in your field.", items: ["Everything in Growth", "Media and podcast pitching", "Speaking page and impact report", "Bilingual Arabic and English site"] },
 ];
+/* Variation for review: same audiences as a list with one large photo that changes. */
+export function AudienceAlt() {
+  const [i, setI] = useState(0);
+  const [tick, setTick] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  useEffect(() => {
+    if (!inView) return;
+    const t = setInterval(() => setI((n) => (n + 1) % WHO.length), 3000);
+    return () => clearInterval(t);
+  }, [inView, tick]);
+  const pick = (n: number) => { setI(n); setTick((k) => k + 1); };
+  const w = WHO[i];
+  return (
+    <section className="border-y bg-paper">
+      <div ref={ref} className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 sm:py-36 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div>
+          <span className="inline-flex rounded-full border border-primary/30 bg-tint px-3 py-1 text-xs font-medium text-primary">Variation for review</span>
+          <Reveal><Heading before="Who we" em="work" after=" with" className="mt-5" /></Reveal>
+          <ul className="mt-12 border-t">
+            {WHO.map((x, n) => (
+              <li key={x.t} className="border-b">
+                <button onMouseEnter={() => pick(n)} onFocus={() => pick(n)} onClick={() => pick(n)} className="flex w-full items-start gap-4 py-5 text-left">
+                  <span className={`mt-3 h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${n === i ? "bg-primary" : "bg-border"}`} />
+                  <span className="min-w-0">
+                    <span className={`display block text-2xl transition-colors sm:text-[2rem] ${n === i ? "text-foreground" : "text-muted-foreground/60"}`}>{x.t}</span>
+                    <motion.span initial={false} animate={{ height: n === i ? "auto" : 0, opacity: n === i ? 1 : 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="block overflow-hidden">
+                      <span className="block pt-2 text-[15px] text-muted-foreground">{x.d}</span>
+                    </motion.span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {w.cta && <button onClick={() => scrollToId("contact")} className="mt-6 text-sm font-medium underline decoration-primary decoration-2 underline-offset-4">Talk to us about your department →</button>}
+        </div>
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-navy">
+          {WHO.map((x, n) => (
+            <motion.img key={x.img} src={x.img} alt="" loading="lazy" initial={false} animate={{ opacity: n === i ? 1 : 0, scale: n === i ? 1 : 1.04 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 h-full w-full object-cover object-[center_30%]" />
+          ))}
+          <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4">
+            <span className="text-[15px] font-medium">{w.t}</span>
+            <span className="flex gap-1.5">{WHO.map((_, n) => <span key={n} className={`h-1.5 rounded-full transition-all ${n === i ? "w-6 bg-primary" : "w-1.5 bg-border"}`} />)}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Pricing({ onPick }: { onPick: (p: string) => void }) {
   return (
     <section id="pricing" className="border-y bg-paper">
@@ -464,7 +514,7 @@ export function Footer() {
       <motion.p initial={{ y: "40%", opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="display mt-10 text-center text-[29vw] leading-[0.8] tracking-[-0.07em]">Cited<Dot /></motion.p>
       <div className="mx-auto flex max-w-7xl justify-between border-t py-6 text-xs text-muted-foreground">
-        <span>© 2026 Cited.</span><span>Accounts always stay in your name</span>
+        <span>© 2026 Cited.</span><a href="https://h8verse.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground">A brainchild of Horizontal 8</a>
       </div>
     </footer>
   );
