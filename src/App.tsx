@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { Hero } from "./components/cited/Hero";
-import { Audience, AudienceAlt, Ethics, FAQ, Footer, Nav, PlatformWall, Pricing, WhatWeDo } from "./components/cited/Sections";
+import { Audience, Ethics, FAQ, Footer, Nav, PlatformWall, Pricing, WhatWeDo } from "./components/cited/Sections";
 import { OurScholars } from "./components/cited/Work";
 import { BeforeAfterRanking, CaseStudy, Contact, VisibilityCheck } from "./components/cited/Tools";
 import { Cursor, Intro, scrollToId, setLenis } from "./components/cited/ui";
@@ -36,7 +36,6 @@ export default function App() {
         <OurScholars />
         <CaseStudy />
         <Audience />
-        <AudienceAlt />
         <FAQ />
         <Contact prefill={prefill} />
       </main>

@@ -26,6 +26,9 @@ export const PHOTOS = {
   known: { url: "https://img.magnific.com/free-photo/corporate-businessman-giving-presentation-large-audience_53876-101865.jpg", w: 1400, h: 800, tint: "#1d4fd8", pos: "west" },  // speaker at a podium, audience from behind (Magnific free)
   prof: { url: "https://img.magnific.com/free-photo/portrait-succesful-senior-entrrepeneur-conference-room_482257-4100.jpg", w: 1200, h: 840, tint: "#4a4a4a", pos: "north" },   // senior professor portrait (Magnific free, DC Studio)
   phd: { url: "https://img.magnific.com/free-photo/physician-researcher-dropping-liquid-medical-glassware-using-micropipette-analyzing-coronavirus-vaccine-expertise-biologist-specialist-doctor-working-pharmacology-hospital-laboratory_482257-26491.jpg", w: 1200, h: 1400, tint: "#5a6a7a", pos: "north" },   // researcher in a lab (Magnific free, DC Studio)
+  sarah: { id: "1758685845906-6f705cde4fb7", w: 900, h: 1000, tint: "#2f3b35", pos: "north" },   // placeholder scholar: woman professor at a chalkboard
+  james: { id: "1758685734414-951a86561065", w: 900, h: 1000, tint: "#2f3b35", pos: "north" },   // placeholder scholar: senior professor at a chalkboard
+  omar: { id: "1738566061874-2160e9f4a064", w: 900, h: 1000, tint: "#2a2a2a", pos: "north" },    // placeholder scholar: grey-bearded academic in a suit
   campus: { url: "https://images.pexels.com/photos/207684/pexels-photo-207684.jpeg?w=2400", w: 1200, h: 840, tint: "#8a4a3a", pos: "centre" },    // brick university hall with tower (Pexels)
 };
 
