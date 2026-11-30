@@ -1,11 +1,11 @@
 import { Heading, Reveal } from "./ui";
 
 // Scholars we have built for. All placeholders for now; replace with the real portfolio.
-type Scholar = { name: string; title: string; built: string; img: string; site: string; url?: string };
+type Scholar = { name: string; title: string; built: string; img?: string; site: string; url?: string };
 const SCHOLARS: Scholar[] = [
-  { name: "Dr. Sarah Collins", title: "Associate Professor of Public Health", built: "Website, Scholar and ORCID clean up, monthly posts", img: "img/sarah.webp", site: "sarahcollins.com" },
-  { name: "Dr. James Whitaker", title: "Professor of Physics", built: "Website, merged Scopus IDs, Google ranking", img: "img/james.webp", site: "jameswhitaker.com" },
-  { name: "Dr. Omar Al Hashimi", title: "Assistant Professor of Finance", built: "Website, LinkedIn and ResearchGate set up", img: "img/omar.webp", site: "omaralhashimi.com" },
+  { name: "Dr. Sarah Collins", title: "Associate Professor of Public Health", built: "Website, Scholar and ORCID clean up, monthly posts", site: "sarahcollins.com" },
+  { name: "Dr. James Whitaker", title: "Professor of Physics", built: "Website, merged Scopus IDs, Google ranking", site: "jameswhitaker.com" },
+  { name: "Dr. Omar Al Hashimi", title: "Assistant Professor of Finance", built: "Website, LinkedIn and ResearchGate set up", site: "omaralhashimi.com" },
 ];
 
 function SitePill({ site }: { site: string }) {
@@ -31,7 +31,13 @@ export function OurScholars() {
           <Reveal key={s.name} delay={i * 0.08}>
             <div className="group">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] bg-paper">
-                <img src={s.img} alt={s.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                {s.img ? (
+                  <img src={s.img} alt={s.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-tint">
+                    <span className="serif-em text-[7rem] leading-none text-primary/80">{s.name.replace(/^(Prof\. )?Dr\.\s*/, "").split(" ").filter((p) => /^[A-Z]/.test(p)).map((p) => p[0]).slice(0, 2).join("")}</span>
+                  </div>
+                )}
                 <div className="absolute bottom-4 left-4"><SitePill site={s.site} /></div>
               </div>
               <div className="mt-5 flex items-start justify-between gap-4">
