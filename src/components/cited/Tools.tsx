@@ -598,7 +598,7 @@ export function BeforeAfterRanking() {
   const pick = (v: boolean) => { setAfter(v); setTick((n) => n + 1); };
   const rows = after ? SERP_AFTER : SERP_BEFORE;
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-28 sm:px-8 sm:pb-36">
+    <section id="results" className="mx-auto max-w-7xl px-5 py-28 sm:px-8 sm:py-36">
       <div className="mt-5 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <Reveal><Heading before="Watch your name" em="climb" after=" Google" className="max-w-3xl" /></Reveal>
         <Reveal><p className="max-w-sm text-lg text-muted-foreground lg:justify-self-end">Same scholar, same research. This is what someone sees when they search your name, before and after Cited.</p></Reveal>
